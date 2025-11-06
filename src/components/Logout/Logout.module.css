@@ -1,0 +1,79 @@
+.formContainer {
+    min-width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 60%;
+    width: 40%;
+    /* background-color: red; */
+}
+
+.formContainer form {
+    color: white;
+    border-radius: 1rem;
+    height: 60%;
+    width: 40%;
+    background-color: rgba(108, 117, 125, 0.4);
+    padding: 3rem;
+    margin-bottom: 4rem;
+    transition: box-shadow 0.2s ease-in;
+}
+
+.formContainer form:hover {
+    box-shadow: 0 0 8px white;
+}
+
+.formContainer form input[type="email"],
+.formContainer form input[type="password"] {
+    background-color: rgba(108, 117, 125, 0.6);
+}
+
+.formContainer form input[type="email"]:focus {
+    background: none;
+    color: white;
+}
+
+.formContainer form input[type="password"]:focus {
+    background: none;
+    color: white;
+}
+
+.formContainer form button {
+    margin-top: 1rem;
+    width: 100%;
+    font-size: 17px;
+}
+
+.formContainer form input[type="checkbox"]:hover {
+    cursor: pointer;
+}
+
+
+/* styles.css */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px);
+    }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+    color: red;
+    text-align: center;
+    font-size: 1.2rem;
+
+}

@@ -1,0 +1,55 @@
+.Navbar {
+  background-color: var(--bs-gray-600);
+  /* padding: 0.8rem 1.5rem; */
+}
+
+.navLink {
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 1.2rem !important;
+  transition: color 0.3s ease-in-out;
+  text-decoration: none;
+}
+.navLink i:hover{
+  color: #00ff99 !important;  
+}
+/* Hover effect */
+.navLink:hover {
+  color: #00ff99 !important;
+}
+
+/* Active link (based on location.pathname) */
+.activeLink {
+  color: #00ff99 !important;
+  font-weight: 800;
+  border-bottom: 2px solid #00ff99;
+}
+
+/* Brand */
+.Navbar .brand {
+  font-size: 1.5rem !important;
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+}
+
+.Navbar .brand i:hover {
+  color: #00ff99 !important;
+}
+.Navbar form input{
+  opacity: 0.9;
+  font-size: 1.2rem;
+  width: 25rem;
+  border-radius: 0.9rem;
+}
+.Navbar form input:hover{
+opacity: 1;
+}
+.Navbar button{
+  background-color: var(--bs-green-400) !important;
+  font-size: 1.2rem;
+    width: 8rem;
+    border-radius: 0.8rem;
+}
+.Navbar button:hover{
+  background-color: var(--bs-green-500) !important;
+}
