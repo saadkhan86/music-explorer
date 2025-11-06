@@ -58,13 +58,18 @@ function Navbar({ getSearch, clearSearch }) {
     return () => window.removeEventListener("clear-search", clear);
   }, []);
 
+  // ✅ Helper function to check active link
+  const isActiveLink = (path) => {
+    return location.pathname === path;
+  };
+
   return (
     <nav className={`navbar navbar-expand-lg ${style.Navbar}`}>
       <div className="container-fluid px-4">
         <Link
           onClick={handleNavigateClick}
           className={`${style.brand} navbar-brand ${
-            location.pathname === "/home" ? style.activeLink : ""
+            isActiveLink("/home") ? style.activeLink : ""
           }`}
           to="/home"
         >
@@ -93,7 +98,7 @@ function Navbar({ getSearch, clearSearch }) {
                   <Link
                     onClick={handleNavigateClick}
                     className={`nav-link ${style.navLink} ${
-                      location.pathname === "/signup" ? style.activeLink : ""
+                      isActiveLink("/signup") ? style.activeLink : ""
                     }`}
                     to="/signup"
                   >
@@ -104,7 +109,7 @@ function Navbar({ getSearch, clearSearch }) {
                   <Link
                     onClick={handleNavigateClick}
                     className={`nav-link ${style.navLink} ${
-                      location.pathname === "/login" ? style.activeLink : ""
+                      isActiveLink("/login") ? style.activeLink : ""
                     }`}
                     to="/login"
                   >
@@ -117,12 +122,12 @@ function Navbar({ getSearch, clearSearch }) {
                 <Link
                   onClick={handleNavigateClick}
                   className={`nav-link ${style.navLink} ${
-                    location.pathname === "/logout" ? style.activeLink : ""
+                    isActiveLink("/logout") ? style.activeLink : ""
                   }`}
                   to="/logout"
                 >
                   Logout
-                </Link>
+                  </Link>
               </li>
             )}
 
@@ -130,7 +135,7 @@ function Navbar({ getSearch, clearSearch }) {
               <Link
                 onClick={handleNavigateClick}
                 className={`nav-link ${style.navLink} ${
-                  location.pathname === "/about" ? style.activeLink : ""
+                  isActiveLink("/about") ? style.activeLink : ""
                 }`}
                 to="/about"
               >

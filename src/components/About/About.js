@@ -5,15 +5,15 @@ function About() {
   return (
     <div className={styles.container}>
       <div className={styles.content}>
-        <h1 className={styles.title}>About MusicHub</h1>
+        <h1 className={styles.title}>About Musis-Explorer</h1>
         <p className={styles.text}>
-          MusicHub is your ultimate destination for discovering, streaming, and enjoying
+          Music-Explorer is your ultimate destination for discovering, streaming, and enjoying
           the world’s best music. Powered by the Jamendo API, our platform provides
           instant access to thousands of songs, albums, and artists from across the globe.
         </p>
         <p className={styles.text}>
           Whether you're a music enthusiast, a budding artist, or simply looking for
-          the perfect playlist, MusicHub delivers a seamless and immersive listening
+          the perfect playlist, Music-Explorer delivers a seamless and immersive listening
           experience. Explore trending tracks, search your favorite artists, and enjoy
           high-quality audio, all in one intuitive interface.
         </p>

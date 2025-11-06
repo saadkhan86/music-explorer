@@ -4,7 +4,6 @@
   align-items: flex-start;
   min-height: 100vh;
   padding: 40px 20px;
-  /* background: linear-gradient(135deg, #1a1a1a, #404041); */
   color: #f5f5f5;
 }
 
@@ -22,6 +21,7 @@
   font-weight: 700;
   margin-bottom: 20px;
   text-align: center;
+  color: #1db954;
 }
 
 .text {
@@ -33,43 +33,190 @@
 
 .githubLink {
   color: #00acee;
-  text-decoration: underline;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
 .githubLink:hover {
   color: #1db954;
+  border-bottom-color: #1db954;
 }
 
-/* Mobile Devices */
-@media (max-width: 768px) {
-  .content {
-    padding: 25px 15px;
-  }
+/* ===== Enhanced Responsive Breakpoints ===== */
 
+/* Large Tablets and Small Desktops */
+@media (max-width: 1024px) {
+  .container {
+    padding: 35px 18px;
+  }
+  
+  .content {
+    padding: 35px;
+    max-width: 700px;
+  }
+  
+  .title {
+    font-size: 2.2rem;
+  }
+  
+  .text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 15px;
+    align-items: center;
+  }
+  
+  .content {
+    padding: 25px 20px;
+    margin: 0 10px;
+  }
+  
   .title {
     font-size: 2rem;
+    margin-bottom: 15px;
   }
-
+  
   .text {
     font-size: 1rem;
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 18px;
   }
 }
 
-/* Extra Small Devices */
+/* Mobile Phones */
 @media (max-width: 480px) {
   .container {
     padding: 20px 10px;
   }
-
+  
   .content {
-    padding: 20px 10px;
+    padding: 20px 15px;
+    border-radius: 12px;
+    margin: 0 5px;
   }
-
+  
   .title {
     font-size: 1.8rem;
+    margin-bottom: 12px;
   }
-
+  
   .text {
     font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .githubLink {
+    font-size: 0.95rem;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 360px) {
+  .container {
+    padding: 15px 8px;
+  }
+  
+  .content {
+    padding: 18px 12px;
+    border-radius: 10px;
+  }
+  
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+  
+  .text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  
+  .githubLink {
+    font-size: 0.9rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1200px) {
+  .container {
+    padding: 50px 30px;
+  }
+  
+  .content {
+    max-width: 900px;
+    padding: 50px;
+  }
+  
+  .title {
+    font-size: 2.8rem;
+  }
+  
+  .text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+}
+
+/* Extra Large Screens */
+@media (min-width: 1440px) {
+  .content {
+    max-width: 1000px;
+    padding: 60px;
+  }
+  
+  .title {
+    font-size: 3rem;
+  }
+  
+  .text {
+    font-size: 1.2rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .container {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .content {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+  }
+  
+  .githubLink {
+    color: #0066cc !important;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .githubLink {
+    transition: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .githubLink {
+    color: #00ff00;
+    border-bottom: 2px solid #00ff00;
+  }
+  
+  .title {
+    color: #00ff00;
   }
 }

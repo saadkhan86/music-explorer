@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button, Spinner } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
+import styles from "./View.module.css";
 
 function View() {
   const navigate = useNavigate();
@@ -9,7 +10,6 @@ function View() {
   const [song, setSong] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // ✅ useCallback ensures this function doesn't change on every render
   const getView = useCallback(async () => {
     try {
       const res = await fetch(
@@ -24,18 +24,13 @@ function View() {
     }
   }, [id]);
 
-  // ✅ Properly placed useEffect
   useEffect(() => {
     getView();
   }, [getView]);
 
-  // ============================
-  // UI Rendering Section
-  // ============================
-
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center vh-100">
+      <div className={styles.loadingContainer}>
         <Spinner animation="border" variant="success" />
         <span className="text-light ms-3">Loading song...</span>
       </div>
@@ -44,120 +39,42 @@ function View() {
 
   if (!song) {
     return (
-      <div className="text-center text-white mt-5">
+      <div className={styles.errorContainer}>
         <h4>Song not found 😕</h4>
-        <Button variant="outline-light" onClick={() => navigate("/")}>
-          Back
+        <Button variant="outline-light" onClick={() => navigate("/home")}>
+          Back to Home
         </Button>
       </div>
     );
   }
 
   return (
-    <div
-      className="d-flex justify-content-center align-items-center vh-100"
-      style={{
-        background:
-          "radial-gradient(circle at top left, #0f2027, #203a43, #2c5364)",
-        color: "#fff",
-      }}
-    >
-      <div
-        className="fadeIn"
-        style={{
-          width: "340px",
-          borderRadius: "20px",
-          background: "rgba(255,255,255,0.08)",
-          backdropFilter: "blur(10px)",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
-          overflow: "hidden",
-          transition: "0.3s",
-        }}
-      >
-        <div
-          style={{
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
+    <div className={styles.container}>
+      <div className={`${styles.card} ${styles.fadeIn}`}>
+        <div className={styles.imageContainer}>
           <img
             src={song.album_image}
             alt={song.name}
-            style={{
-              width: "100%",
-              height: "250px",
-              objectFit: "cover",
-              transition: "0.4s ease",
-              filter: "brightness(0.9)",
-            }}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.filter = "brightness(1.1)")
-            }
-            onMouseOut={(e) =>
-              (e.currentTarget.style.filter = "brightness(0.9)")
-            }
+            className={styles.albumImage}
           />
-          <div
-            style={{
-              position: "absolute",
-              bottom: "15px",
-              right: "15px",
-              background: "#1db954",
-              borderRadius: "50%",
-              width: "60px",
-              height: "60px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 4px 20px rgba(29,185,84,0.6)",
-              cursor: "pointer",
-              transition: "0.3s ease",
-            }}
-            onMouseOver={(e) =>
-              (e.currentTarget.style.transform = "scale(1.1)")
-            }
-            onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
-          >
-            <i className="fa-solid fa-play text-white fs-4"></i>
-          </div>
+          <button className={styles.playButton}>
+            <i className="fa-solid fa-play text-white"></i>
+          </button>
         </div>
 
-        <div className="p-4 text-center">
-          <h4 style={{ fontWeight: "600" }}>{song.name}</h4>
-          <p style={{ opacity: "0.6", marginBottom: "1rem" }}>
-            {song.artist_name}
-          </p>
+        <div className={styles.content}>
+          <h4 className={styles.songTitle}>{song.name}</h4>
+          <p className={styles.artistName}>{song.artist_name}</p>
 
-          <audio
-            controls
-            style={{
-              width: "100%",
-              borderRadius: "10px",
-              outline: "none",
-              background: "transparent",
-            }}
-          >
+          <audio controls className={styles.audioPlayer}>
             <source src={song.audio} type="audio/mpeg" />
+            Your browser does not support the audio element.
           </audio>
 
           <div className="d-flex justify-content-center mt-4">
             <Button
-              variant="success"
-              onClick={() => navigate("/")}
-              style={{
-                borderRadius: "25px",
-                padding: "10px 28px",
-                fontWeight: "600",
-                backgroundColor: "#1db954",
-                border: "none",
-                transition: "0.3s ease",
-              }}
-              onMouseOver={(e) =>
-                (e.currentTarget.style.backgroundColor = "#e52929ff")
-              }
-              onMouseOut={(e) =>
-                (e.currentTarget.style.backgroundColor = "#1db954")
-              }
+              className={styles.backButton}
+              onClick={() => navigate("/home")}
             >
               <i className="fa-solid fa-arrow-left me-2"></i>Back
             </Button>

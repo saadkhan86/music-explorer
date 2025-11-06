@@ -1,6 +1,5 @@
 .Navbar {
   background-color: var(--bs-gray-600);
-  /* padding: 0.8rem 1.5rem; */
 }
 
 .navLink {
@@ -10,9 +9,11 @@
   transition: color 0.3s ease-in-out;
   text-decoration: none;
 }
-.navLink i:hover{
-  color: #00ff99 !important;  
+
+.navLink i:hover {
+  color: #00ff99 !important;
 }
+
 /* Hover effect */
 .navLink:hover {
   color: #00ff99 !important;
@@ -22,7 +23,7 @@
 .activeLink {
   color: #00ff99 !important;
   font-weight: 800;
-  border-bottom: 2px solid #00ff99;
+  border-bottom: 2px solid #00ff99 !important; 
 }
 
 /* Brand */
@@ -35,21 +36,128 @@
 .Navbar .brand i:hover {
   color: #00ff99 !important;
 }
-.Navbar form input{
+
+.Navbar form input {
   opacity: 0.9;
   font-size: 1.2rem;
   width: 25rem;
   border-radius: 0.9rem;
 }
-.Navbar form input:hover{
-opacity: 1;
+
+.Navbar form input:hover {
+  opacity: 1;
 }
-.Navbar button{
+
+.Navbar button {
   background-color: var(--bs-green-400) !important;
   font-size: 1.2rem;
-    width: 8rem;
-    border-radius: 0.8rem;
+  width: 8rem;
+  border-radius: 0.8rem;
 }
-.Navbar button:hover{
+
+.Navbar button:hover {
   background-color: var(--bs-green-500) !important;
+}
+
+/* ===== Responsive Breakpoints ===== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .Navbar form input {
+    width: 20rem;
+    font-size: 1.1rem;
+  }
+  
+  .Navbar button {
+    width: 7rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .navLink {
+    font-size: 1.1rem !important;
+    text-align: center;
+    padding: 0.5rem 1rem !important;
+  }
+  
+  .Navbar .brand {
+    font-size: 1.4rem !important;
+  }
+  
+  .Navbar form {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  .Navbar form input {
+    width: 100%;
+    font-size: 1rem;
+    margin-right: 0 !important;
+  }
+  
+  .Navbar button {
+    width: 100%;
+    max-width: 200px;
+    font-size: 1rem;
+  }
+  
+  /* Fix for mobile active links */
+  .activeLink {
+    border-bottom: none;
+    border-left: 3px solid #00ff99;
+    border-radius: 0.3rem;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  .navLink {
+    font-size: 1rem !important;
+    padding: 0.4rem 0.8rem !important;
+  }
+  
+  .Navbar .brand {
+    font-size: 1.3rem !important;
+  }
+  
+  .Navbar form input {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.8rem;
+  }
+  
+  .Navbar button {
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    max-width: 180px;
+  }
+  
+  .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 360px) {
+  .navLink {
+    font-size: 0.9rem !important;
+    padding: 0.3rem 0.6rem !important;
+  }
+  
+  .Navbar .brand {
+    font-size: 1.2rem !important;
+  }
+  
+  .Navbar form input {
+    font-size: 0.9rem;
+  }
+  
+  .Navbar button {
+    font-size: 0.9rem;
+    max-width: 160px;
+  }
 }
